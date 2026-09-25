@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">ZTEanaliz - RedMagic Monitor</string>
+    <string name="battery_title">Аккумулятор</string>
+    <string name="thermal_title">Температура</string>
+    <string name="cpu_title">Процессор</string>
+    <string name="overlay_title">Плавающий оверлей</string>
+    <string name="service_notification_channel">Канал мониторинга ZTEanaliz</string>
+    <string name="service_notification_desc">Отображение текущей температуры и разряда в реальном времени</string>
+</resources>
