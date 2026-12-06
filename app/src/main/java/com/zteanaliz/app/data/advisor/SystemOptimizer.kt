@@ -109,7 +109,10 @@ object SystemOptimizer {
         val suspendVal = if (enabled) "0" else "1"
         val androidCmd = if (enabled) "dumpsys battery reset; cmd battery reset" else "dumpsys battery unplug; cmd battery unplug"
 
+        val sepVal = if (enabled) "0" else "1"
         val commands = listOf(
+            "settings put global charge_separation_switch $sepVal",
+            "settings put global charge_separation_function_flag $sepVal",
             "chmod 666 /sys/class/power_supply/battery/* /sys/class/power_supply/main/* /sys/class/power_supply/usb/* 2>/dev/null",
             "echo $chargeVal > /sys/class/power_supply/battery/charging_enabled",
             "echo $suspendVal > /sys/class/power_supply/battery/input_suspend",
@@ -396,6 +399,43 @@ object SystemOptimizer {
         try {
             val out = Shell.cmd("settings get global airplane_mode_on").exec().out
             out.firstOrNull()?.trim() == "1"
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    /**
+     * Оптимизация звонков и сети: отключение поиска 5G, включение VoLTE, отключение фонового модема при Wi-Fi
+     */
+    suspend fun optimizeCallsAndNetwork(): Boolean = withContext(Dispatchers.IO) {
+        val script = """
+            settings put global 5g_switch_status_new_0 0
+            settings put global 5g_switch_status_new_1 0
+            settings put global 5g_control_status 0
+            settings put global preferred_network_mode 20,20
+            settings put global preferred_network_mode4 20
+            settings put global volte_vt_enabled 1
+            settings put global mobile_data_always_on 0
+        """.trimIndent()
+        try {
+            Shell.cmd(script).exec().isSuccess
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    /**
+     * Быстрая оптимизация системы: анимации 0.5x и очистка кэша приложений
+     */
+    suspend fun boostSystem(): Boolean = withContext(Dispatchers.IO) {
+        val script = """
+            settings put global window_animation_scale 0.5
+            settings put global transition_animation_scale 0.5
+            settings put global animator_duration_scale 0.5
+            pm trim-caches 4G
+        """.trimIndent()
+        try {
+            Shell.cmd(script).exec().isSuccess
         } catch (e: Exception) {
             false
         }
