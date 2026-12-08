@@ -111,13 +111,13 @@ class CpuTempWidgetProvider : AppWidgetProvider() {
                 else -> Color.rgb(76, 217, 100)
             }
 
-            // Заголовок "CPU 5м"
+            // Заголовок "CPU"
             val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 color = Color.argb(180, 200, 210, 225)
                 textSize = 24f
                 textAlign = Paint.Align.CENTER
             }
-            canvas.drawText("CPU 5м", size / 2f, 36f, labelPaint)
+            canvas.drawText("CPU", size / 2f, 36f, labelPaint)
 
             // Текущая температура
             val tempText = if (currentTemp != null) "${currentTemp.toInt()}°C" else "--°C"

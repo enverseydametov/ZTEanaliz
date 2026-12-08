@@ -84,7 +84,7 @@
         <receiver
             android:name=".widget.CpuTempWidgetProvider"
             android:exported="true"
-            android:label="CPU 5м">
+            android:label="CPU">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
