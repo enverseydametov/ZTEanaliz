@@ -230,6 +230,7 @@ class MonitorForegroundService : Service() {
                 val thermals = repository.thermalSensors.value
                 val health = repository.healthReport.value
                 val cpuMax = thermals.filter { it.type == SensorType.CPU }.maxOfOrNull { it.temperature } ?: 0.0
+                com.zteanaliz.app.widget.CpuTempWidgetProvider.updateWithTemp(this@MonitorForegroundService, cpuMax.toFloat())
 
                 // Логика Лимита заряда (ползунок)
                 val limitPercent = settings.chargeLimitPercent.value
